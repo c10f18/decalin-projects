@@ -106,6 +106,25 @@ export const projects: Project[] = [
     version: 'v0.1.0', // 폴백값 (평소엔 GitHub에서 자동)
     tags: ['QR', 'Python', 'exe'],
   },
+  {
+    name: '뀨잇 (QQueue It)',
+    slug: 'qqueue-it',
+    tagline: '할 일을 슬롯에 배치해 순서대로(때로는 병렬로) 처리하고 진행·성취를 전시하는 개인용 투두·학습 큐잉 웹서비스',
+    tagline_en:
+      'A personal to-do & study queueing web app: place tasks into slots, process them in order (or in parallel), and showcase your progress.',
+    kind: 'web',
+    url: 'https://qqueue-it.pages.dev', // 앱 본체 (별도 저장소 c10f18/qqueue-it 에서 배포)
+    repoUrl: 'https://github.com/c10f18/qqueue-it',
+    // 문서는 모노레포 apps/qqueue-it-docs 에서 배포 (qqueue-it-docs.pages.dev)
+    infoUrl: 'https://qqueue-it-docs.pages.dev/info',
+    wikiUrl: 'https://qqueue-it-docs.pages.dev/wiki',
+    archUrl: 'https://qqueue-it-docs.pages.dev/arch',
+    devNoteUrl: 'https://qqueue-it-docs.pages.dev/devnote',
+    status: 'active',
+    createdAt: '2026-10-01', // 폴백값 (평소엔 GitHub에서 자동)
+    updatedAt: '2026-12-08',
+    tags: ['Todo', 'Vue', 'Web'],
+  },
   // 다음 프로젝트를 배포하면 여기에 추가:
   //  · 웹 서비스라면      kind: 'web',      url 만 채우면 됨
   //  · exe 다운로드형이라면 kind: 'download', url(랜딩) + downloadUrl + repoUrl 채우기

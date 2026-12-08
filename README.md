@@ -16,6 +16,7 @@
 | **Photo Fold** | 폴더 없이 사진을 자동 정리하는 도구 | ⬇ 다운로드 | [photo-fold.pages.dev](https://photo-fold.pages.dev) | [GitHub](https://github.com/c10f18/photo-fold) |
 | **Redmine Wiki Downloader** | Redmine 위키를 통째로 Markdown으로 내려받는 GUI | ⬇ 다운로드 | [download-redmine-wiki.pages.dev](https://download-redmine-wiki.pages.dev) | [GitHub](https://github.com/c10f18/DownloadRedmineWiki) |
 | **QR Code Converter** | 엑셀의 URL 목록을 QR 이미지로 일괄 변환 | ⬇ 다운로드 | [qr-code-converter.pages.dev](https://qr-code-converter.pages.dev) | [GitHub](https://github.com/c10f18/QR_Code_Converter) |
+| **뀨잇 (QQueue It)** | 할 일을 슬롯에 배치해 순서대로/병렬로 처리하는 투두·학습 큐잉 웹서비스 | 🌐 웹 서비스 | [qqueue-it.pages.dev](https://qqueue-it.pages.dev) | [GitHub](https://github.com/c10f18/qqueue-it) |
 
 각 프로젝트 사이트에는 **소개 랜딩 · 릴리즈 노트(`/info`) · 위키(`/wiki`) · 아키텍처(`/arch`) ·
 개발노트(`/devnote`)** 가 함께 있습니다.
