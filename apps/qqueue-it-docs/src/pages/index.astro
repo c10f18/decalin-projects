@@ -1,0 +1,96 @@
+---
+// apps/qqueue-it-docs/src/pages/index.astro
+//
+// 뀨잇(QQueue It) 문서 사이트의 홈(랜딩).
+// 앱 본체는 별도 저장소에서 배포되므로, 여기 "/"는 앱으로 보내는 링크 + 문서 섹션 안내 역할.
+import '../styles/theme.css';
+import HeadBoot from '../components/HeadBoot.astro';
+import SiteControls from '../components/SiteControls.astro';
+import T from '../components/T.astro';
+import { STRINGS, DEFAULT_LANG } from '../i18n';
+
+const SITE_NAME = '뀨잇 (QQueue It)';
+const APP_URL = 'https://qqueue-it.pages.dev';
+const REPO_URL = 'https://github.com/c10f18/qqueue-it';
+---
+
+<html lang={DEFAULT_LANG}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{SITE_NAME} — 문서</title>
+    <meta name="description" content="할 일을 슬롯에 배치해 순서대로(때로는 병렬로) 처리하고 진행과 성취를 전시하는 개인용 투두·학습 큐잉 웹서비스." />
+    <HeadBoot />
+  </head>
+  <body>
+    <SiteControls />
+    <main>
+      <section class="hero">
+        <div class="logo">🗂️</div>
+        <h1>{SITE_NAME}</h1>
+        <p class="lede">할 일을 <b>슬롯</b>에 배치해 순서대로(때로는 병렬로) 처리하고, 진행과 성취를 테마별로 전시하는 개인용 투두·학습 큐잉 웹서비스.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href={APP_URL}><T ko={STRINGS.openApp.ko} en={STRINGS.openApp.en} /> →</a>
+          <a class="btn" href={REPO_URL}><T ko={STRINGS.viewOnGithub.ko} en={STRINGS.viewOnGithub.en} /></a>
+        </div>
+      </section>
+
+      <section class="features">
+        <a class="feature" href="/info">
+          <div class="feature-icon">🗒️</div>
+          <h3><T ko={STRINGS.releaseNotes.ko} en={STRINGS.releaseNotes.en} /></h3>
+          <p>버전별 변경 사항과 배포 기록.</p>
+        </a>
+        <a class="feature" href="/wiki">
+          <div class="feature-icon">📚</div>
+          <h3><T ko={STRINGS.wiki.ko} en={STRINGS.wiki.en} /></h3>
+          <p>기능 명세와 구조 문서.</p>
+        </a>
+        <a class="feature" href="/arch">
+          <div class="feature-icon">🏗️</div>
+          <h3><T ko={STRINGS.architecture.ko} en={STRINGS.architecture.en} /></h3>
+          <p>도메인·데이터·뷰 계층 개요.</p>
+        </a>
+        <a class="feature" href="/devnote">
+          <div class="feature-icon">✍️</div>
+          <h3><T ko={STRINGS.devNote.ko} en={STRINGS.devNote.en} /></h3>
+          <p>공부·어려움·회고 기록.</p>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      © {new Date().getFullYear()} {SITE_NAME}. <T ko={STRINGS.rights.ko} en={STRINGS.rights.en} />
+    </footer>
+
+    <style>
+      main { max-width: 760px; margin: 0 auto; padding: 3.5rem 1.5rem 2rem; }
+
+      .hero { text-align: center; }
+      .logo { font-size: 3.5rem; line-height: 1; }
+      .hero h1 { font-size: 2.6rem; margin: 0.6rem 0 0.4rem; }
+      .lede { font-size: 1.15rem; color: var(--text-muted); margin: 0 auto 1.6rem; max-width: 34rem; line-height: 1.6; }
+
+      .cta { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; }
+      .btn {
+        text-decoration: none;
+        padding: 0.7rem 1.3rem;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-weight: 600;
+      }
+      .btn:hover { border-color: color-mix(in oklab, var(--text) 30%, var(--border)); }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+      .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+      .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-top: 2.8rem; }
+      .feature { display: block; border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem; background: var(--surface); color: inherit; text-decoration: none; }
+      .feature:hover { border-color: color-mix(in oklab, var(--text) 30%, var(--border)); }
+      .feature-icon { font-size: 1.6rem; }
+      .feature h3 { margin: 0.5rem 0 0.3rem; font-size: 1.05rem; }
+      .feature p { margin: 0; color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+    </style>
+  </body>
+</html>

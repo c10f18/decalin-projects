@@ -1,0 +1,12 @@
+# apps/qqueue-it-docs/wrangler.toml
+# 뀨잇(QQueue It) 문서 사이트. 앱 본체는 별도 저장소(c10f18/qqueue-it)에서 배포됨.
+
+name = "qqueue-it-docs"
+compatibility_date = "2026-08-31"
+pages_build_output_dir = "dist"
+
+# 서버 로직(방명록/업로드/조회수 등)이 필요해지면 functions/ 폴더를 추가하거나
+# 아래처럼 바인딩을 선언해서 Pages Functions(Worker)로 확장할 수 있습니다.
+# [[kv_namespaces]]
+# binding = "VIEWS"
+# id = "xxxxxxxx"

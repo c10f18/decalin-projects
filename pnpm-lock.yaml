@@ -38,6 +38,12 @@ importers:
         specifier: ^5.0.0
         version: 5.18.2(rollup@4.63.1)(typescript@5.9.3)
 
+  apps/qqueue-it-docs:
+    dependencies:
+      astro:
+        specifier: ^5.0.0
+        version: 5.18.2(rollup@4.63.1)(typescript@5.9.3)
+
   apps/qr-code-converter:
     dependencies:
       astro:
