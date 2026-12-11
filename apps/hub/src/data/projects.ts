@@ -114,6 +114,9 @@ export const projects: Project[] = [
       'A personal to-do & study queueing web app: place tasks into slots, process them in order (or in parallel), and showcase your progress.',
     kind: 'web',
     url: 'https://qqueue-it.pages.dev', // 앱 본체 (별도 저장소 c10f18/qqueue-it 에서 배포)
+    // 앱과 문서가 분리돼 있어, 제목 클릭 시 서비스로 직행하지 않고 소개(문서 랜딩)로 이동시킨다.
+    // 다운로드 프로젝트가 소개 랜딩으로 가는 것과 동일한 UX. 서비스는 카드의 "앱 열기" 버튼으로 연결.
+    introUrl: 'https://qqueue-it-docs.pages.dev/',
     repoUrl: 'https://github.com/c10f18/qqueue-it',
     // 문서는 모노레포 apps/qqueue-it-docs 에서 배포 (qqueue-it-docs.pages.dev)
     infoUrl: 'https://qqueue-it-docs.pages.dev/info',
