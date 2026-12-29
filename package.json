@@ -18,6 +18,7 @@
     "build:qqueue-it-docs": "pnpm --filter qqueue-it-docs build",
     "build:template-web": "pnpm --filter template-web build",
     "build:template-download": "pnpm --filter template-download build",
-    "build:all": "pnpm -r build"
+    "build:all": "pnpm -r build",
+    "release:setup": "node scripts/release-setup.mjs"
   }
 }
