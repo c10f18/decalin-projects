@@ -33,7 +33,10 @@ async function requestReleases(repoUrl: string): Promise<GitHubRelease[]> {
     headers,
     signal: AbortSignal.timeout(10_000),
   });
-  if (!res.ok) throw new Error(`GitHub releases 조회 실패: ${repo} (HTTP ${res.status})`);
+  // 빌드 로그로 토큰 적용 여부를 확인할 수 있게 남긴다. 토큰 값은 출력하지 않는다.
+  const auth = `토큰 ${headers.Authorization ? '있음' : '없음'}, 남은 한도 ${res.headers.get('x-ratelimit-remaining')}/${res.headers.get('x-ratelimit-limit')}`;
+  if (!res.ok) throw new Error(`GitHub releases 조회 실패: ${repo} (HTTP ${res.status}, ${auth})`);
+  console.log(`GitHub releases 조회: ${repo} (${auth})`);
   const releases = (await res.json()) as GitHubRelease[];
   return releases.filter((r) => !r.draft && !r.prerelease);
 }

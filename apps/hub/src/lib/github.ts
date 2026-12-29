@@ -46,6 +46,10 @@ async function getJson(url: string): Promise<any | null> {
     const timer = setTimeout(() => ctrl.abort(), 5000);
     const res = await fetch(url, { headers: ghHeaders(), signal: ctrl.signal });
     clearTimeout(timer);
+    // 조회에 실패해도 빌드는 통과하므로, 로그로 토큰 적용 여부를 남긴다. 토큰 값은 출력하지 않는다.
+    console.log(
+      `GitHub 조회: ${new URL(url).pathname} (HTTP ${res.status}, 토큰 ${process.env.GITHUB_TOKEN ? '있음' : '없음'}, 남은 한도 ${res.headers.get('x-ratelimit-remaining')}/${res.headers.get('x-ratelimit-limit')})`
+    );
     if (!res.ok) return null;
     return await res.json();
   } catch {
