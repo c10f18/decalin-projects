@@ -11,9 +11,9 @@ import { REPO_URL } from '../repo';
 const DOWNLOAD_URL = `${REPO_URL}/releases/latest`;
 
 const features = [
-  { icon: '🗂️', title: '폴더 없이 정리', body: '수동으로 폴더를 나누지 않아도 날짜·태그 기준으로 자동 그룹핑됩니다.' },
+  { icon: '🗂️', title: '날짜별 폴더 정리', body: '촬영일 기준으로 연·월·일 폴더를 만들어 사진과 영상을 자동으로 나눠 담습니다.' },
   { icon: '⚡', title: '오프라인 · 로컬', body: '내 PC에서만 도는 실행파일. 사진이 서버로 올라가지 않습니다.' },
-  { icon: '🖼️', title: 'EXIF 인식', body: '촬영 방향/날짜를 읽어 썸네일과 정렬을 알아서 맞춰줍니다.' },
+  { icon: '📅', title: '이벤트 폴더', body: '여행처럼 기간을 정하거나 캘린더(.ics)를 가져오면 그 기간의 사진을 한 폴더로 묶습니다.' },
 ];
 ---
 
@@ -21,15 +21,15 @@ const features = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Photo Fold — 사진을 접어서 정리하는 도구</title>
-    <meta name="description" content="폴더 없이 사진을 자동 정리해주는 Windows용 개인 사진 관리 도구." />
+    <title>Photo Fold — 촬영일 기준 사진 정리 도구</title>
+    <meta name="description" content="사진과 영상을 촬영일 기준 날짜 폴더로 자동 정리하는 Windows용 도구." />
   </head>
   <body>
     <main>
       <section class="hero">
         <div class="logo">📷</div>
         <h1>Photo Fold</h1>
-        <p class="lede">사진을 <b>접어서</b>(폴더 없이) 자동으로 정리해주는 개인용 사진 관리 도구.</p>
+        <p class="lede">흩어진 사진과 영상을 <b>촬영일 기준 폴더</b>로 자동 정리해주는 도구.</p>
         <div class="cta">
           <a class="btn btn-primary" href={DOWNLOAD_URL}>⬇ Windows용 내려받기</a>
           <a class="btn" href={REPO_URL}>GitHub에서 보기</a>
