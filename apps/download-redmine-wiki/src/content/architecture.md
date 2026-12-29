@@ -36,6 +36,6 @@ summary: "인증 → 위키 수집 → Markdown 저장까지 한 장으로 (개�
 
 ## 배포
 
-- 실행파일은 GitHub **Releases**로 배포됩니다(현재 최신: v1.0.0).
+- 실행파일은 GitHub **Releases**로 배포됩니다.
 - 이 사이트의 "내려받기" 버튼과 `projects.ts`의 `downloadUrl`은 `.../releases/latest`를 가리키므로
   새 릴리즈를 올리면 자동으로 최신 버전으로 연결됩니다.

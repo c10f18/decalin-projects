@@ -9,9 +9,9 @@ import HeadBoot from '../components/HeadBoot.astro';
 import SiteControls from '../components/SiteControls.astro';
 import T from '../components/T.astro';
 import { STRINGS, DEFAULT_LANG } from '../i18n';
+import { REPO_URL } from '../repo';
 
 const SITE_NAME = '도구 이름';
-const REPO_URL = 'https://github.com/사용자명/저장소명'; // ← 실제 repo로 교체
 const DOWNLOAD_URL = `${REPO_URL}/releases/latest`; // Releases를 안 쓰면 repo/dist 경로로 교체
 const PLATFORM_NOTE = 'Windows 10/11 · 설치 없이 실행 (.exe) · 무료';
 

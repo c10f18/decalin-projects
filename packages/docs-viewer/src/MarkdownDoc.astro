@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { post, backHref, backLabel = '목록으로' } = Astro.props;
-const { Content } = post;
+const { Content, html } = post;
 ---
 
 <article class="docs-doc">
@@ -29,7 +29,11 @@ const { Content } = post;
     </p>
   </header>
 
-  <div class="docs-doc-body">
-    <Content />
-  </div>
+  {html ? (
+    <div class="docs-doc-body" set:html={html} />
+  ) : (
+    <div class="docs-doc-body">
+      <Content />
+    </div>
+  )}
 </article>

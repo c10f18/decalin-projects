@@ -21,7 +21,8 @@ export interface PostFrontmatter {
 
 export interface PostModule extends PostFrontmatter {
   slug: string;
-  Content: any;
+  Content?: any; // md 파일 글
+  html?: string; // GitHub Release 본문
 }
 
 /**
