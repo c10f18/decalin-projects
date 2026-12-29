@@ -149,8 +149,15 @@ GitHub Release가 원본입니다. 릴리즈를 발행하면 그 프로젝트의
    허브(`decalin-projects`) 훅도 하나 만들어 모든 프로젝트가 같이 씁니다.
 2. Cloudflare → 해당 Pages 프로젝트와 허브의 환경변수에 `GITHUB_TOKEN` 등록 (public 읽기 전용 토큰).
    없으면 API 횟수 제한으로 빌드가 실패할 수 있습니다.
-3. 프로젝트 저장소 → Settings → Secrets and variables → Actions 에 `SITE_DEPLOY_HOOK`,
-   `HUB_DEPLOY_HOOK` 등록. 훅 주소는 비밀값이라 파일에 적지 않습니다.
+3. 프로젝트 저장소에 Secret 2개를 등록합니다.
+
+   ```bash
+   pnpm release:setup <owner/repo>   # 프로젝트 훅 주소를 물어봅니다
+   ```
+
+   허브 훅은 메인 체크아웃 루트의 `.env`(커밋 안 됨)에서 읽습니다. PC마다 한 번
+   `.env.example`을 `.env`로 복사해 `HUB_DEPLOY_HOOK`을 채웁니다. 훅 주소는 비밀값이라
+   커밋되는 파일에는 적지 않습니다.
 4. [`.claude/skills/release/notify-site.yml`](../.claude/skills/release/notify-site.yml) 을
    프로젝트 저장소의 `.github/workflows/` 에 복사.
 
