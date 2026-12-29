@@ -49,4 +49,5 @@ pnpm dev:photo-fold   # 개별 프로젝트
 
 ## 더 보기
 
-- 개발 · 배포 · 새 프로젝트 추가 · 문서 작성 규칙 → **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)**
+- 다운로드형의 릴리즈 노트는 GitHub Releases에서 자동으로 가져옵니다.
+- 개발 · 배포 · 새 프로젝트 추가 · 릴리즈 · 문서 작성 규칙 → **[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)**

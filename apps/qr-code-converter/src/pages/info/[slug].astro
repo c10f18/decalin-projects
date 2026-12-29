@@ -2,11 +2,12 @@
 // 릴리즈 노트 상세
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MarkdownDoc from '../../../../../packages/docs-viewer/src/MarkdownDoc.astro';
-import { globToPosts } from '../../../../../packages/docs-viewer/src/postUtils';
+import { loadReleaseNotes } from '../../../../../packages/docs-viewer/src/releaseNotes';
+import { REPO_URL } from '../../repo';
 
 export async function getStaticPaths() {
   const modules = import.meta.glob('../../content/changelog/*.md', { eager: true });
-  const posts = globToPosts(modules);
+  const posts = await loadReleaseNotes(REPO_URL, modules);
   return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
 }
 

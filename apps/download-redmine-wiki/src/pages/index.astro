@@ -1,8 +1,11 @@
 ---
 // apps/download-redmine-wiki/src/pages/index.astro — 소개(광고) 랜딩
 
-const REPO_URL = 'https://github.com/c10f18/DownloadRedmineWiki';
+import { REPO_URL } from '../repo';
+import { latestVersion } from '../../../../packages/docs-viewer/src/releaseNotes';
+
 const DOWNLOAD_URL = `${REPO_URL}/releases/latest`;
+const version = await latestVersion(REPO_URL);
 
 const features = [
   { icon: '🔐', title: '두 가지 인증', body: 'API Key 또는 아이디/비밀번호로 Redmine에 접속합니다.' },
@@ -26,7 +29,7 @@ const features = [
         <h1>Redmine Wiki Downloader</h1>
         <p class="lede">Redmine 프로젝트의 위키 페이지를 <b>통째로 Markdown으로</b> 내려받는 GUI 도구.</p>
         <div class="cta">
-          <a class="btn btn-primary" href={DOWNLOAD_URL}>⬇ 내려받기 (v1.0.0)</a>
+          <a class="btn btn-primary" href={DOWNLOAD_URL}>⬇ 내려받기{version && ` (${version})`}</a>
           <a class="btn" href={REPO_URL}>소스 보기</a>
         </div>
         <p class="platform-note">Windows · Python · GitHub Releases 배포</p>

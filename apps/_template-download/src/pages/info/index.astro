@@ -2,12 +2,13 @@
 // 릴리즈 노트 목록
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostList from '../../../../../packages/docs-viewer/src/PostList.astro';
-import { globToPosts } from '../../../../../packages/docs-viewer/src/postUtils';
+import { loadReleaseNotes } from '../../../../../packages/docs-viewer/src/releaseNotes';
+import { REPO_URL } from '../../repo';
 import T from '../../components/T.astro';
 import { STRINGS } from '../../i18n';
 
 const modules = import.meta.glob('../../content/changelog/*.md', { eager: true });
-const posts = globToPosts(modules);
+const posts = await loadReleaseNotes(REPO_URL, modules);
 const activeTag = Astro.url.searchParams.get('tag') ?? undefined;
 ---
 
