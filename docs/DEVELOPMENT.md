@@ -22,7 +22,7 @@ decalin-projects/
 │           │   ├── arch.astro    # 아키텍처 1페이지 (단일 페이지)
 │           │   └── devnote/      # 개발노트(회고/TIL, 목록+상세)
 │           └── content/
-│               ├── changelog/*.md    # info의 원본 글
+│               ├── changelog/*.md    # info의 보조 글 (다운로드형은 GitHub Releases가 원본)
 │               ├── wiki/*.md
 │               ├── devnote/*.md
 │               └── architecture.md   # arch.astro가 렌더링하는 한 파일
@@ -117,7 +117,7 @@ pnpm dev:photo-fold   # 다른 터미널에서: 개별 프로젝트
    - 웹 서비스 → `apps/_template-web` 복사
    - exe 등 다운로드형 → `apps/_template-download` 복사
 2. `package.json`의 `name`, `astro.config.mjs`의 `site`, `wrangler.toml`의 `name`을 새 이름으로 수정
-   (웹 템플릿은 `BaseLayout.astro`의 `SITE_NAME`도, 다운로드형은 `index.astro`의 `REPO_URL`도 함께 수정)
+   (웹 템플릿은 `BaseLayout.astro`의 `SITE_NAME`도, 다운로드형은 `src/repo.ts`의 `REPO_URL`도 함께 수정)
 3. 루트 `package.json`에 빌드 스크립트 한 줄 추가: `"build:새이름": "pnpm --filter 새이름 build"`
 4. `src/content/{changelog,wiki,devnote}`의 예시 글과 `architecture.md`는 지우고 새로 작성
 5. Cloudflare Pages에서 새 프로젝트 생성 — 저장소는 **반드시 `decalin-projects`** 선택
@@ -126,6 +126,45 @@ pnpm dev:photo-fold   # 다른 터미널에서: 개별 프로젝트
 6. `apps/hub/src/data/projects.ts`에 새 프로젝트 정보 한 줄(객체) 추가 → 허브에 카드 자동 생성
    - 웹: `kind: 'web'`, `url`(앱=`/`)만 채우면 됨. 소개 랜딩(`/intro`)을 만들었다면 `introUrl`도 채우면 "소개" 버튼이 붙음
    - 다운로드형: `kind: 'download'`, `url`(랜딩) + `downloadUrl`(Releases) + `repoUrl` 채우기
+7. 다운로드형이면 아래 [릴리즈 자동 반영](#릴리즈-자동-반영-다운로드형)의 "프로젝트마다 한 번" 설정
+
+## 릴리즈 자동 반영 (다운로드형)
+
+GitHub Release가 원본입니다. 릴리즈를 발행하면 그 프로젝트의 사이트와 허브가 다시 빌드되면서
+릴리즈 노트·버전이 갱신됩니다. 이 저장소에 따로 커밋할 것은 없습니다.
+
+```
+릴리즈 발행 → 프로젝트 저장소의 notify-site 워크플로 → Deploy Hook → 사이트·허브 재빌드
+```
+
+- `/info`는 빌드할 때 GitHub Releases를 읽습니다 (`packages/docs-viewer/src/releaseNotes.ts`).
+  draft·prerelease는 제외합니다.
+- Release 본문이 비어 있을 때만 `content/changelog/<태그>.md`(예: `v1.0.0.md`)를 보여줍니다.
+- 다운로드 버튼은 `releases/latest`를 가리키므로 **릴리즈에 실행파일을 첨부해야** 합니다.
+- 조회에 실패하면 Cloudflare 빌드가 중단되고 이전 배포가 유지됩니다.
+
+### 프로젝트마다 한 번
+
+1. Cloudflare → 해당 Pages 프로젝트 → Settings → Builds → **Deploy hooks** 에서 `main` 브랜치 훅 생성.
+   허브(`decalin-projects`) 훅도 하나 만들어 모든 프로젝트가 같이 씁니다.
+2. Cloudflare → 해당 Pages 프로젝트와 허브의 환경변수에 `GITHUB_TOKEN` 등록 (public 읽기 전용 토큰).
+   없으면 API 횟수 제한으로 빌드가 실패할 수 있습니다.
+3. 프로젝트 저장소 → Settings → Secrets and variables → Actions 에 `SITE_DEPLOY_HOOK`,
+   `HUB_DEPLOY_HOOK` 등록. 훅 주소는 비밀값이라 파일에 적지 않습니다.
+4. [`.claude/skills/release/notify-site.yml`](../.claude/skills/release/notify-site.yml) 을
+   프로젝트 저장소의 `.github/workflows/` 에 복사.
+
+### 릴리즈하기
+
+Claude Code `release` 스킬([`.claude/skills/release`](../.claude/skills/release/SKILL.md))을 씁니다.
+PC마다 한 번, 폴더를 사용자 스킬 위치에 복사해 두면 어느 저장소에서든 `/release`로 실행됩니다.
+
+```bash
+cp -r .claude/skills/release ~/.claude/skills/
+```
+
+프로젝트 저장소에서 `/release`를 실행하면 커밋을 읽어 버전과 노트 초안을 만들고, 확인을 받은 뒤
+실행파일을 첨부해 발행합니다.
 
 ## 문서 글쓰기 규칙 (릴리즈노트 / 위키 / 개발노트 / 아키텍처)
 
